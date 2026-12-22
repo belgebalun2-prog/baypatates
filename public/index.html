@@ -4,57 +4,77 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bay Patates | Kızartmalık Agria Patates</title>
-<meta name="description" content="Bay Patates: Hollanda ve Afyon Agria kızartmalık patates, 10 kg ve 20 kg, kargo dahil.">
+<meta name="description" content="Bay Patates: Hollanda ve Afyon Agria kızartmalık patates. 10 kg 1.150 TL, 20 kg 1.950 TL, kargo dahil.">
+<meta name="theme-color" content="#06291c">
 <link rel="icon" href="/img/ikon.png">
-<link rel="stylesheet" href="/css/stil.css">
+<link rel="stylesheet" href="/css/stil.css?v=3">
 </head>
 <body>
-<header><div class="ic"><a href="/"><img src="/img/logo.png" alt="Bay Patates"></a><a class="tel" href="tel:+905323260380">0532 326 03 80</a></div></header>
+<div class="ust"><div class="ic"><a href="tel:+905323260380">📞 0532 326 03 80</a><span class="adres">Bayat / Afyonkarahisar</span><a class="wa" href="https://wa.me/905323260380">WhatsApp</a></div></div>
+<header><div class="ic"><a href="/"><img src="/img/logo.png" alt="Bay Patates"></a>
+<nav><a href="/#urunler-bolum">Ürünler</a><a href="/#nasil">Nasıl sipariş verilir</a><a href="/#odeme-bilgi">IBAN</a><a href="/iletisim.html">İletişim</a></nav>
+<a class="sepetbtn" href="/#siparis">Sepet <b id="sayac">0</b></a></div></header>
 <main>
 
 <section class="giris"><div class="ic">
-<h1>Kızartmalık <span>Agria</span> patates</h1>
-<p>10 kg ve 20 kg paketler · Kargo fiyata dahil</p>
-<a class="btn sari" href="#secim">Sipariş ver</a>
+<div><h1>Kızartmalık <span>Agria Patates</span></h1>
+<p>Hollanda Agria ve Afyon Agria. Kargo fiyata dahil, adresinize gelsin.</p>
+<div class="fiyatlar"><span>10 kg · <b>1.150 ₺</b></span><span>20 kg · <b>1.950 ₺</b></span></div>
+<a class="btn altin" href="#urunler-bolum">Sipariş ver</a></div>
+<figure class="foto"><img src="/img/tarla.jpg" alt="Tarlada Bay Patates kolisi ve patatesler" width="800" height="620"><figcaption>Görsel temsilidir.</figcaption></figure>
 </div></section>
 <div class="ic">
-<h2 id="secim">Patatesinizi seçin</h2>
-<div id="urunler" class="izgara"></div>
+<div class="ozet">
+<div><strong>Kargo dahil</strong><span>Ek ücret yok</span></div>
+<div><strong>İki çeşit</strong><span>Hollanda ve Afyon Agria</span></div>
+<div><strong>Kolay sipariş</strong><span>WhatsApp'tan gönderin</span></div>
+</div>
 
-<h2 id="siparis">Siparişiniz</h2>
+<section class="bolum" id="urunler-bolum"><p class="etiket">ÜRÜNLER</p><h2 class="baslik">Patatesinizi seçin</h2><div id="urunler"></div></section>
+
+<section class="bolum paket"><img src="/img/cuval.jpg" alt="Çuvalda patates" width="510" height="430" loading="lazy"><div><h2>Kolinizle kapınıza</h2><p>Siparişiniz Bay Patates kolisiyle, kargo ücreti fiyata dahil olarak gönderilir.</p><a class="btn" href="#urunler-bolum">Sipariş ver</a></div></section>
+
+<section class="bolum" id="nasil"><p class="etiket">3 ADIMDA</p><h2 class="baslik">Nasıl sipariş verilir?</h2>
+<ol class="adimlar"><li><b>Paketi seçin</b><br>Çeşit, ağırlık ve adedi belirleyip sepete ekleyin.</li><li><b>WhatsApp'tan gönderin</b><br>Adresinizi yazın; sipariş mesajı hazır gelsin.</li><li><b>Ödemeyi yapın</b><br>IBAN'a Havale / EFT yapın, açıklamaya sipariş numaranızı yazın.</li></ol></section>
+
+<section class="bolum" id="siparis"><p class="etiket">SİPARİŞ</p><h2 class="baslik">Siparişinizi tamamlayın</h2>
 <form id="form">
+<h3>Sepetiniz</h3>
 <ul id="sepet"></ul>
-<div class="toplam"><span>Toplam (kargo dahil)</span><span id="toplam"></span></div>
+<div class="toplam"><span>Toplam · kargo dahil</span><b id="toplam"></b></div>
+<h3>Teslimat bilgileri</h3>
 <div class="alanlar">
 <label>Ad Soyad<input name="adsoyad" required autocomplete="name"></label>
-<label>Telefon<input name="telefon" type="tel" required autocomplete="tel" pattern="[0-9+ ()]{10,17}"></label>
-<label class="tam">E-posta <span id="epostaNot">(isteğe bağlı)</span><input name="eposta" type="email" autocomplete="email"></label>
-<label class="tam">Açık adres<textarea name="adres" rows="2" required autocomplete="street-address"></textarea></label>
+<label>Telefon<input name="telefon" type="tel" required autocomplete="tel" pattern="[0-9+ \(\)]{10,17}"></label>
+<label class="gen">E-posta <span id="epostaNot">(isteğe bağlı)</span><input name="eposta" type="email" autocomplete="email"></label>
+<label class="gen">Açık adres<textarea name="adres" rows="3" required autocomplete="street-address"></textarea></label>
 <label>İlçe<input name="ilce" required></label>
 <label>İl<input name="il" required></label>
 </div>
-<h2>Ödeme</h2>
-<label class="secenek"><input type="radio" name="odeme" value="whatsapp" checked> <span><b>WhatsApp ile sipariş</b> (ödemeyi mesajda konuşuruz)</span></label>
-<label class="secenek"><input type="radio" name="odeme" value="havale"> <span><b>Havale / EFT</b></span></label>
-<label class="secenek" id="kartSecenek" hidden><input type="radio" name="odeme" value="kart"> <span><b>Kredi / banka kartı</b> (iyzico)</span></label>
-<div class="kutu" id="havale" hidden>
-<p id="unvan"></p>
-<p class="iban" id="iban"></p>
-<button type="button" id="kopyala">IBAN'ı kopyala</button>
-<p>Açıklama kısmına sipariş numaranızı yazın: <b id="siparisNo"></b></p>
-</div>
-<label class="onay"><input type="checkbox" required> <span><a href="/sozlesme.html" target="_blank">Ön bilgilendirme ve mesafeli satış sözleşmesini</a> okudum, kabul ediyorum.</span></label>
+<h3>Ödeme</h3>
+<label class="secenek"><input type="radio" name="odeme" value="havale" checked><span><b>Havale / EFT</b><br>IBAN'a ödeyin, siparişinizi WhatsApp'tan gönderin</span></label>
+<label class="secenek" id="kartSecenek" hidden><input type="radio" name="odeme" value="kart"><span><b>Kredi / banka kartı</b><br>iyzico güvenli ödeme</span></label>
+<div id="havale"><div class="iban-kart"><small>HAVALE / EFT</small><p>BAY PATATES TARIM VE GIDA LİMİTED ŞİRKETİ</p><p class="iban"><span>TR40</span><span>0001</span><span>0009</span><span>7198</span><span>2049</span><span>0550</span><span>01</span></p><button type="button" class="kopyala">IBAN'ı kopyala</button><p>Açıklamaya sipariş numaranızı yazın: <b id="siparisNo"></b></p></div></div>
+<label class="onay"><input type="checkbox" required><span><a href="/on-bilgilendirme.html" target="_blank">Ön bilgilendirme formunu</a> ve <a href="/sozlesme.html" target="_blank">mesafeli satış sözleşmesini</a> okudum, kabul ediyorum.</span></label>
 <p id="hata" role="alert"></p>
-<button class="btn" id="gonder">WhatsApp ile sipariş ver</button>
-</form>
+<button class="btn altin tam" id="gonder">Siparişi WhatsApp'tan gönder</button>
+</form></section>
+
+<section class="bolum" id="odeme-bilgi"><p class="etiket">ÖDEME</p><h2 class="baslik">Banka bilgileri</h2><div class="iban-kart"><small>HAVALE / EFT</small><p>BAY PATATES TARIM VE GIDA LİMİTED ŞİRKETİ</p><p class="iban"><span>TR40</span><span>0001</span><span>0009</span><span>7198</span><span>2049</span><span>0550</span><span>01</span></p><button type="button" class="kopyala">IBAN'ı kopyala</button></div></section>
+
+<section class="bolum" id="sss"><p class="etiket">MERAK EDİLENLER</p><h2 class="baslik">Sık sorulanlar</h2>
+<details><summary>Kargo ücreti ayrıca ödenir mi?</summary><p>Hayır. 10 kg 1.150 ₺, 20 kg 1.950 ₺; kargo bu fiyatlara dahildir.</p></details><details><summary>Nasıl sipariş veririm?</summary><p>Paketi sepete ekleyip adresinizi yazın ve düğmeye basın. Sipariş bilgileriniz hazır mesaj olarak WhatsApp'ta açılır; mesajı göndermeniz yeterli.</p></details><details><summary>Nasıl ödeme yaparım?</summary><p>Havale / EFT ile. Açıklama kısmına sipariş numaranızı yazın.</p></details><details><summary>Ürün hasarlı gelirse ne yapmalıyım?</summary><p>Fotoğrafını 0532 326 03 80 numaralı WhatsApp hattına gönderin. Değişim veya ücret iadesi yapılır.</p></details></section>
 </div>
+<template id="cizim"><img src="/img/koli.jpg" alt="Bay Patates kolisi" width="580" height="435" loading="lazy"><span class="rozet"><span class="kg">10</span> kg</span></template>
 
 </main>
 <footer><div class="ic">
-<p><b>BAY PATATES TARIM VE GIDA LİMİTED ŞİRKETİ</b></p>
-<p><a href="/sozlesme.html">Mesafeli Satış Sözleşmesi</a><a href="/iade.html">Teslimat ve İade</a><a href="/kvkk.html">Gizlilik ve KVKK</a><a href="/iletisim.html">İletişim</a></p>
+<div><h4>Bay Patates Tarım ve Gıda Limited Şirketi</h4><p>Büyük Mahalle Gazi Sokak No: 3-2, Bayat / Afyonkarahisar</p><a href="tel:+905323260380">0532 326 03 80</a><a href="https://wa.me/905323260380">WhatsApp ile yazın</a></div>
+<div><h4>Kurumsal</h4><a href="/hakkimizda.html">Hakkımızda</a><a href="/iletisim.html">İletişim</a><a href="/#sss">Sık sorulanlar</a></div>
+<div><h4>Yasal</h4><a href="/on-bilgilendirme.html">Ön Bilgilendirme Formu</a><a href="/sozlesme.html">Mesafeli Satış Sözleşmesi</a><a href="/iade.html">İptal ve İade Koşulları</a><a href="/teslimat.html">Teslimat ve Ödeme</a><a href="/kvkk.html">Gizlilik ve KVKK</a><a href="/cerez.html">Çerez Politikası</a></div>
 </div></footer>
 <a class="yuzen" data-wa href="https://wa.me/905323260380">WhatsApp</a>
-<script type="module" src="/js/site.js"></script>
+<a class="alt-sepet" href="#siparis" hidden><span id="altAdet"></span><span>Siparişi tamamla →</span></a>
+<script type="module" src="/js/site.js?v=3"></script>
 </body>
 </html>

@@ -5,33 +5,40 @@ const $ = s => document.querySelector(s);
 const tl = n => n.toLocaleString("tr-TR") + " ₺";
 const sepet = {}; // "hollanda-10": adet
 
-const cuval = kg => `<svg viewBox="0 0 120 120" aria-hidden="true">
-<path d="M32 30h56l10 74q1 9-9 9H31q-10 0-9-9z" fill="#c9a06a"/>
-<path d="M38 12l12 8 10-9 10 9 12-8-4 18H42z" fill="#b58a52"/><rect x="40" y="28" width="40" height="6" rx="3" fill="#00582f"/>
-<ellipse cx="60" cy="67" rx="26" ry="20" fill="#ffc738" transform="rotate(-18 60 67)"/>
-<circle cx="50" cy="71" r="2.5" fill="#00582f"/><circle cx="70" cy="60" r="2.5" fill="#00582f"/>
-<text x="60" y="103" text-anchor="middle" font-size="15" font-weight="800" fill="#00582f">${kg} KG</text></svg>`;
+const cizim = $("#cizim").innerHTML;
+const sec = {}; // ürün başına seçili adet
 
 $("#urunler").innerHTML = URUNLER.map(u => `
-  <article class="kart">
-    <h3>${u.ad}</h3>
-    <p class="ack">Kızartmalık Agria patates</p>
-    <div class="gorsel">${cuval(BOYLAR[0].kg)}</div>
-    <div class="boylar" role="radiogroup" aria-label="${u.ad} paket boyu">
-      ${BOYLAR.map((b, i) => `<label><input type="radio" name="boy-${u.id}" value="${b.kg}" ${i ? "" : "checked"}>
-        <span><b>${b.kg} kg</b>${tl(b.fiyat)}<small>kargo dahil</small></span></label>`).join("")}
+  <article class="urun" data-id="${u.id}">
+    <div class="gorsel">${cizim}</div>
+    <div class="bilgi">
+      <h3>${u.ad}</h3>
+      <ul><li>Kızartmalık Agria patates</li><li>10 kg veya 20 kg paket</li><li>Adresinize kargo ile</li></ul>
+      <div class="boylar" role="radiogroup" aria-label="${u.ad} paket boyu">
+        ${BOYLAR.map((b, i) => `<label><input type="radio" name="boy-${u.id}" value="${b.kg}" ${i ? "" : "checked"}><span>${b.kg} kg</span></label>`).join("")}
+      </div>
+      <div class="fiyat"><strong>${tl(BOYLAR[0].fiyat)}</strong><span class="kargo">✓ Kargo dahil</span></div>
+      <div class="satir">
+        <div class="adet"><button type="button" data-s="-1" aria-label="Azalt">−</button><output>1</output><button type="button" data-s="1" aria-label="Artır">+</button></div>
+        <button type="button" class="btn ekle">Sepete ekle</button>
+      </div>
     </div>
-    <button class="btn ekle" data-id="${u.id}">Sepete ekle</button>
   </article>`).join("");
 
-$("#urunler").addEventListener("change", e => {
-  e.target.closest(".kart").querySelector(".gorsel").innerHTML = cuval(e.target.value);
-});
+const secili = kart => BOYLAR.find(b => b.kg === +kart.querySelector("input:checked").value);
+function fiyatYaz(kart) {
+  const id = kart.dataset.id, boy = secili(kart);
+  kart.querySelector("output").textContent = sec[id] || 1;
+  kart.querySelector(".fiyat strong").textContent = tl(boy.fiyat * (sec[id] || 1));
+  kart.querySelector(".kg").textContent = boy.kg;
+}
+$("#urunler").addEventListener("change", e => fiyatYaz(e.target.closest(".urun")));
 $("#urunler").addEventListener("click", e => {
-  const b = e.target.closest(".ekle");
+  const kart = e.target.closest(".urun"), b = e.target.closest("button");
   if (!b) return;
-  const kg = b.closest(".kart").querySelector("input:checked").value;
-  degistir(`${b.dataset.id}-${kg}`, 1);
+  const id = kart.dataset.id;
+  if (b.dataset.s) { sec[id] = Math.min(Math.max((sec[id] || 1) + +b.dataset.s, 1), EN_FAZLA_ADET); fiyatYaz(kart); return; }
+  degistir(`${id}-${secili(kart).kg}`, sec[id] || 1);
   $("#siparis").scrollIntoView({ behavior: "smooth" });
 });
 
@@ -55,6 +62,11 @@ function ciz() {
       <span class="adet"><button type="button" data-a="${x.anahtar}" data-f="-1" aria-label="Azalt">−</button>${x.adet}<button type="button" data-a="${x.anahtar}" data-f="1" aria-label="Artır">+</button></span>
       <b>${tl(x.tutar)}</b></li>`).join("") : `<li class="bos">Sepetiniz boş. Yukarıdan ürün ekleyin.</li>`;
   $("#toplam").textContent = tl(toplam());
+  const n = k.reduce((t, x) => t + x.adet, 0);
+  $("#sayac").textContent = n;
+  document.body.classList.toggle("sepetli", n > 0);
+  $(".alt-sepet").hidden = !n;
+  $("#altAdet").textContent = `${n} paket · ${tl(toplam())}`;
 }
 $("#sepet").addEventListener("click", e => {
   const b = e.target.closest("button[data-a]");
@@ -63,7 +75,7 @@ $("#sepet").addEventListener("click", e => {
 
 const form = $("#form");
 const odeme = () => form.odeme.value;
-const dugmeYazi = { whatsapp: "WhatsApp ile sipariş ver", havale: "Siparişi WhatsApp'tan bildir", kart: "Kart ile öde" };
+const dugmeYazi = { havale: "Siparişi WhatsApp'tan gönder", kart: "Kart ile öde" };
 form.addEventListener("change", () => {
   $("#havale").hidden = odeme() !== "havale";
   $("#gonder").textContent = dugmeYazi[odeme()];
@@ -73,12 +85,10 @@ form.addEventListener("change", () => {
 
 const siparisNo = "BP" + Date.now().toString(36).toUpperCase().slice(-6);
 $("#siparisNo").textContent = siparisNo;
-$("#iban").textContent = AYARLAR.iban;
-$("#unvan").textContent = AYARLAR.unvan;
-$("#kopyala").addEventListener("click", async e => {
-  try { await navigator.clipboard.writeText(AYARLAR.iban.replace(/\s/g, "")); e.target.textContent = "Kopyalandı ✓"; }
-  catch { e.target.textContent = "Elle kopyalayın"; }
-});
+document.querySelectorAll(".kopyala").forEach(d => d.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(AYARLAR.iban.replace(/\s/g, "")); d.textContent = "Kopyalandı ✓"; }
+  catch { d.textContent = "Elle kopyalayın"; }
+}));
 
 const mesaj = () => [
   `Merhaba, sipariş vermek istiyorum. (No: ${siparisNo})`,
@@ -87,7 +97,7 @@ const mesaj = () => [
   `Ad Soyad: ${form.adsoyad.value.trim()}`,
   `Telefon: ${form.telefon.value.trim()}`,
   `Adres: ${form.adres.value.trim()} / ${form.ilce.value.trim()} / ${form.il.value.trim()}`,
-  odeme() === "havale" ? "Ödeme: Havale/EFT" : "Ödeme: WhatsApp'ta konuşalım"
+  odeme() === "havale" ? `Ödeme: Havale/EFT\n${AYARLAR.unvan}\nIBAN: ${AYARLAR.iban}` : odeme() === "kart" ? "Ödeme: Kart (iyzico)" : ""
 ].join("\n");
 const waLink = m => `https://wa.me/${AYARLAR.whatsapp}?text=${encodeURIComponent(m)}`;
 
@@ -112,7 +122,7 @@ form.addEventListener("submit", async e => {
     });
     const c = await r.json();
     if (!r.ok || !c.url) throw new Error(c.hata || "Ödeme başlatılamadı.");
-    try { localStorage.setItem("bp-siparis", mesaj().replace("Ödeme: WhatsApp'ta konuşalım", "Ödeme: Kart (iyzico)")); } catch {}
+    try { localStorage.setItem("bp-siparis", mesaj()); } catch {}
     location.href = c.url;
   } catch (err) {
     hata.textContent = err.message + " WhatsApp ile sipariş verebilirsiniz.";
