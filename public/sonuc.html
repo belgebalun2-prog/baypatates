@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ödeme sonucu | Bay Patates</title>
+<meta name="description" content="Bay Patates: Hollanda ve Afyon Agria kızartmalık patates, 10 kg ve 20 kg, kargo dahil.">
+<link rel="icon" href="/img/ikon.png">
+<link rel="stylesheet" href="/css/stil.css">
+</head>
+<body>
+<header><div class="ic"><a href="/"><img src="/img/logo.png" alt="Bay Patates"></a><a class="tel" href="tel:+905323260380">0532 326 03 80</a></div></header>
+<main>
+
+<div class="ic"><div class="metin">
+<h1 id="b">Ödeme tamamlanamadı</h1>
+<p id="m">Kartınızdan çekim yapıldığını düşünüyorsanız bize yazın. Tekrar deneyebilir veya WhatsApp ile sipariş verebilirsiniz.</p>
+<p><a id="wa" class="btn" href="https://wa.me/905323260380">WhatsApp'tan yazın</a></p>
+<p><a href="/">Ana sayfaya dön</a></p>
+</div></div>
+</main>
+<footer><div class="ic">
+<p><b>BAY PATATES TARIM VE GIDA LİMİTED ŞİRKETİ</b></p>
+<p><a href="/sozlesme.html">Mesafeli Satış Sözleşmesi</a><a href="/iade.html">Teslimat ve İade</a><a href="/kvkk.html">Gizlilik ve KVKK</a><a href="/iletisim.html">İletişim</a></p>
+</div></footer>
+<script>
+const q = new URLSearchParams(location.search);
+if (q.get("durum") === "basarili") {
+  document.getElementById("b").textContent = "Ödemeniz alındı, teşekkürler!";
+  document.getElementById("m").textContent = "Siparişinizi hazırlayabilmemiz için aşağıdaki düğmeyle bilgilerinizi WhatsApp'tan gönderin.";
+  let s = ""; try { s = localStorage.getItem("bp-siparis") || ""; } catch {}
+  const a = document.getElementById("wa");
+  a.textContent = "Siparişimi WhatsApp'tan gönder";
+  a.href = "https://wa.me/905323260380?text=" + encodeURIComponent(s + "\nÖdeme no: " + q.get("odeme"));
+}
+</script>
+</body>
+</html>

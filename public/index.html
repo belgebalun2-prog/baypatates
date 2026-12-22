@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bay Patates | Kızartmalık Agria Patates</title>
+<meta name="description" content="Bay Patates: Hollanda ve Afyon Agria kızartmalık patates, 10 kg ve 20 kg, kargo dahil.">
+<link rel="icon" href="/img/ikon.png">
+<link rel="stylesheet" href="/css/stil.css">
+</head>
+<body>
+<header><div class="ic"><a href="/"><img src="/img/logo.png" alt="Bay Patates"></a><a class="tel" href="tel:+905323260380">0532 326 03 80</a></div></header>
+<main>
+
+<section class="giris"><div class="ic">
+<h1>Kızartmalık <span>Agria</span> patates</h1>
+<p>10 kg ve 20 kg paketler · Kargo fiyata dahil</p>
+<a class="btn sari" href="#secim">Sipariş ver</a>
+</div></section>
+<div class="ic">
+<h2 id="secim">Patatesinizi seçin</h2>
+<div id="urunler" class="izgara"></div>
+
+<h2 id="siparis">Siparişiniz</h2>
+<form id="form">
+<ul id="sepet"></ul>
+<div class="toplam"><span>Toplam (kargo dahil)</span><span id="toplam"></span></div>
+<div class="alanlar">
+<label>Ad Soyad<input name="adsoyad" required autocomplete="name"></label>
+<label>Telefon<input name="telefon" type="tel" required autocomplete="tel" pattern="[0-9+ ()]{10,17}"></label>
+<label class="tam">E-posta <span id="epostaNot">(isteğe bağlı)</span><input name="eposta" type="email" autocomplete="email"></label>
+<label class="tam">Açık adres<textarea name="adres" rows="2" required autocomplete="street-address"></textarea></label>
+<label>İlçe<input name="ilce" required></label>
+<label>İl<input name="il" required></label>
+</div>
+<h2>Ödeme</h2>
+<label class="secenek"><input type="radio" name="odeme" value="whatsapp" checked> <span><b>WhatsApp ile sipariş</b> (ödemeyi mesajda konuşuruz)</span></label>
+<label class="secenek"><input type="radio" name="odeme" value="havale"> <span><b>Havale / EFT</b></span></label>
+<label class="secenek" id="kartSecenek" hidden><input type="radio" name="odeme" value="kart"> <span><b>Kredi / banka kartı</b> (iyzico)</span></label>
+<div class="kutu" id="havale" hidden>
+<p id="unvan"></p>
+<p class="iban" id="iban"></p>
+<button type="button" id="kopyala">IBAN'ı kopyala</button>
+<p>Açıklama kısmına sipariş numaranızı yazın: <b id="siparisNo"></b></p>
+</div>
+<label class="onay"><input type="checkbox" required> <span><a href="/sozlesme.html" target="_blank">Ön bilgilendirme ve mesafeli satış sözleşmesini</a> okudum, kabul ediyorum.</span></label>
+<p id="hata" role="alert"></p>
+<button class="btn" id="gonder">WhatsApp ile sipariş ver</button>
+</form>
+</div>
+
+</main>
+<footer><div class="ic">
+<p><b>BAY PATATES TARIM VE GIDA LİMİTED ŞİRKETİ</b></p>
+<p><a href="/sozlesme.html">Mesafeli Satış Sözleşmesi</a><a href="/iade.html">Teslimat ve İade</a><a href="/kvkk.html">Gizlilik ve KVKK</a><a href="/iletisim.html">İletişim</a></p>
+</div></footer>
+<a class="yuzen" data-wa href="https://wa.me/905323260380">WhatsApp</a>
+<script type="module" src="/js/site.js"></script>
+</body>
+</html>
